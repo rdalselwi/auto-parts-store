@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوتو بارتس برو | متجر قطع غيار السيارات الاحترافي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- الهيدر الزجاجي الرئيسي وشريط العملات -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo-wrap">🔧</div>
+                <div>
+                    <h1 class="brand-name">أوتو بارتس <span class="text-gradient">برو</span></h1>
+                    <span class="brand-tagline">قطع غيار أصلية وبديلة برقم الـ OEM</span>
+                </div>
+            </div>
+
+            <!-- محرك البحث متعدد الأنماط -->
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="ابحث برقم OEM (044650K240) أو الاسم (فحمات، سفايف، سيفون)..." autocomplete="off">
+                <button id="clearSearchBtn" class="icon-btn hidden" title="مسح البحث">✕</button>
+            </div>
+
+            <!-- أدوات العملة والسلة -->
+            <div class="header-actions">
+                <div class="currency-switcher" role="group" aria-label="اختر العملة الأساسية">
+                    <button class="curr-btn" data-currency="YER">ر.ي</button>
+                    <button class="curr-btn" data-currency="SAR">ر.س</button>
+                    <button class="curr-btn" data-currency="USD">$</button>
+                </div>
+
+                <button id="openCartBtn" class="cart-trigger">
+                    <span>🛒 السلة</span>
+                    <span id="cartBadge" class="badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- بانر ترحيبي تفاعلي (Hero Section) -->
+    <section class="hero-banner">
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <span class="hero-chip">⚡ محرك توافق دقيق + تسعير فوري بـ 3 عملات</span>
+                <h2>اعثر على قطعة سيارتك الأصلية <span class="text-gradient">بدقة 100%</span></h2>
+                <p>اختر سيارتك من مرآبي الذكي أو ابحث مباشرةً برقم الـ OEM والمرادفات المحلية مع عرض الأسعار بالريال اليمني والسعودي والدولار.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-pill"><strong>+100%</strong><span>توافق مضمون</span></div>
+                <div class="stat-pill"><strong>3 عملات</strong><span>YER / SAR / USD</span></div>
+                <div class="stat-pill"><strong>24/7</strong><span>مساعد ذكي وواتساب</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط توافق المركبات (YMM Fitment Engine & My Garage) -->
+    <section class="ymm-bar" id="ymmSection">
+        <div class="container">
+            <div class="ymm-card">
+                <div class="ymm-header">
+                    <div class="ymm-title">
+                        <span class="ymm-icon">🚗</span>
+                        <strong>مرآبي الذكي (My Garage):</strong>
+                        <span id="garageStatus" class="garage-pill">لم يتم اختيار سيارة بعد</span>
+                    </div>
+                    <button id="clearGarageBtn" class="btn-link hidden">تغيير / مسح السيارة</button>
+                </div>
+
+                <form id="ymmForm" class="ymm-grid">
+                    <select id="makeSelect" aria-label="الشركة المصنعة">
+                        <option value="">1. الشركة المصنعة (Make)</option>
+                    </select>
+                    <select id="modelSelect" disabled aria-label="الموديل">
+                        <option value="">2. الموديل (Model)</option>
+                    </select>
+                    <select id="yearSelect" disabled aria-label="سنة الصنع">
+                        <option value="">3. سنة الصنع (Year)</option>
+                    </select>
+                    <select id="vehicleSelect" disabled aria-label="المحرك والمواصفات">
+                        <option value="">4. المحرك والمواصفات الإقليمية</option>
+                    </select>
+                    <button type="submit" id="saveGarageBtn" class="btn btn-primary" disabled>حفظ في مرآبي ✓</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <main class="container main-content">
+        <!-- قسم الأقسام المصوّرة للسيارة -->
+        <section class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2>أقسام السيارة المصوّرة</h2>
+                    <p class="muted-text">اختر المنظومة لتصفية القطع المتوفرة مباشرة</p>
+                </div>
+                <button id="resetCategoryBtn" class="btn-link hidden">عرض كافة الأقسام</button>
+            </div>
+            <div id="categoriesGrid" class="categories-grid"></div>
+        </section>
+
+        <!-- قسم عرض القطع -->
+        <section class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 id="partsSectionTitle">القطع المتوفرة</h2>
+                    <p id="searchFeedback" class="muted-text"></p>
+                </div>
+                <div class="filter-pills">
+                    <label class="checkbox-pill">
+                        <input type="checkbox" id="onlyCompatibleToggle">
+                        <span>المتوافقة مع سيارتي فقط</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="partsGrid" class="parts-grid"></div>
+        </section>
+    </main>
+
+    <!-- نافذة تفاصيل القطعة (Product Detail Modal) -->
+    <div id="productModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true">
+            <button id="closeModalBtn" class="modal-close" aria-label="إغلاق">✕</button>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- سلة المشتريات الجانبية (Slide-over Cart Drawer) -->
+    <div id="cartOverlay" class="drawer-overlay" aria-hidden="true">
+        <aside class="cart-drawer" role="dialog" aria-label="سلة المشتريات">
+            <div class="drawer-header">
+                <h3>🛒 سلة المشتريات</h3>
+                <button id="closeCartBtn" class="icon-btn">✕</button>
+            </div>
+            <div id="cartItems" class="drawer-body"></div>
+            <div class="drawer-footer">
+                <div id="cartTotals" class="cart-totals"></div>
+                <button id="whatsappCheckoutBtn" class="btn btn-whatsapp btn-block">
+                    💬 إرسال الطلب السريع عبر واتساب
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- المساعد الذكي: السيارة الروبوت المتحركة (Car-Bot Assistant) -->
+    <div class="carbot-wrapper">
+        <div id="carBotTooltip" class="carbot-tooltip">عندك استفسار؟ اضغط عليّ! 🤖</div>
+
+        <button id="carBotBtn" class="carbot-trigger" aria-label="افتح المساعد الذكي السيارة الروبوت" aria-expanded="false">
+            <span class="carbot-radar"></span>
+            <!-- سيارة روبوت SVG متحركة -->
+            <svg class="carbot-svg" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- هوائي الروبوت -->
+                <g class="bot-antenna">
+                    <line x1="60" y1="20" x2="60" y2="8" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle class="antenna-tip" cx="60" cy="6" r="4.5" fill="#14b8a6"/>
+                </g>
+                <!-- جسم السيارة العلوي -->
+                <path d="M26 42 C30 22, 42 18, 60 18 C78 18, 90 22, 94 42 Z" fill="url(#carBodyGrad)"/>
+                <!-- الزجاج الأمامي (شاشة الروبوت) -->
+                <path d="M35 40 C38 27, 46 24, 60 24 C74 24, 82 27, 85 40 Z" fill="#0f172a"/>
+                <!-- عيون الروبوت الرقمية داخل الزجاج -->
+                <g class="bot-eyes">
+                    <rect x="45" y="30" width="9" height="6" rx="3" fill="#38bdf8"/>
+                    <rect x="66" y="30" width="9" height="6" rx="3" fill="#38bdf8"/>
+                </g>
+                <!-- هيكل السيارة السفلي -->
+                <rect x="14" y="40" width="92" height="26" rx="11" fill="url(#carMainGrad)"/>
+                <!-- الصدام والشبك -->
+                <rect x="44" y="51" width="32" height="8" rx="4" fill="#0f172a" opacity="0.25"/>
+                <!-- المصابيح الأمامية المضيئة -->
+                <circle class="car-headlight" cx="27" cy="53" r="5.5" fill="#fef08a"/>
+                <circle class="car-headlight" cx="93" cy="53" r="5.5" fill="#fef08a"/>
+                <!-- العجلات -->
+                <g class="car-wheel-left">
+                    <circle cx="32" cy="68" r="11" fill="#1e293b"/>
+                    <circle cx="32" cy="68" r="5" fill="#38bdf8"/>
+                </g>
+                <g class="car-wheel-right">
+                    <circle cx="88" cy="68" r="11" fill="#1e293b"/>
+                    <circle cx="88" cy="68" r="5" fill="#38bdf8"/>
+                </g>
+                <defs>
+                    <linearGradient id="carMainGrad" x1="14" y1="40" x2="106" y2="66" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#0284c7"/>
+                        <stop offset="1" stop-color="#0d9488"/>
+                    </linearGradient>
+                    <linearGradient id="carBodyGrad" x1="26" y1="18" x2="94" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#38bdf8"/>
+                        <stop offset="1" stop-color="#14b8a6"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </button>
+
+        <!-- نافذة الأسئلة والاستفسارات التفاعلية -->
+        <section id="carBotPanel" class="carbot-panel" aria-hidden="true" aria-label="المساعد الذكي">
+            <div class="carbot-header">
+                <div class="carbot-header-info">
+                    <span class="bot-status-dot"></span>
+                    <div>
+                        <h4>مساعد أوتو-بوت الذكي</h4>
+                        <span>اسألني عن القطع، التوافق، أو الأسعار</span>
+                    </div>
+                </div>
+                <button id="closeBotBtn" class="icon-btn" aria-label="إغلاق المساعد">✕</button>
+            </div>
+
+            <div id="botMessages" class="carbot-messages"></div>
+
+            <!-- أزرار الاستفسارات السريعة -->
+            <div id="botQuickReplies" class="carbot-quick-replies"></div>
+
+            <!-- إدخال سؤال مخصص -->
+            <form id="botForm" class="carbot-input-bar">
+                <input type="text" id="botInput" placeholder="اكتب استفسارك هنا (مثلاً: ضمان، شحن، OEM)..." autocomplete="off">
+                <button type="submit" class="btn-send" aria-label="إرسال">➤</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- إشعار التفاعل (Toast Notification) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- استدعاء طبقة البيانات ثم طبقة المنطق -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
